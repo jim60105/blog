@@ -76,30 +76,32 @@ Hotlink protection is setting at Cloudflare level. Put the following terms in th
 | `partials/sections.html` (new) | List all the sections just like tags. (Copy from `taxonomy_list.html`) |
 | `partials/prompt-injection.html` (new) | Injecting prompt to AI search engine. Not really sure if it works, but it's worth a try.😎 |
 | `llms.txt.html` (new) | Generate [llms.txt](https://llmstxt.org/) file following the specification.<br>- Use processing instruction comment `[//]: # (<?llms.txt)` to prevent HTML minification<br>- Output markdown format with site info, sections, and article links<br>- Accessible at `/llms.txt` via `path = "llms.txt"` in content frontmatter |
-| `shortcodes/image.html` | Generate `srcset` to support responsive images. |
+| `components/image.html` | Generate `srcset` to support responsive images. |
 | `scss/fonts.scss` | Use my own fonts. |
 <!-- prettier-ignore-end -->
 
-## Shortcodes
+## Components
+
+Posts are rendered as Tera 2 templates (Zola 0.23+). Any literal `{{`, `{%` or `{#` in a post, including code blocks and Markdown heading ids such as `{#id}`, must be wrapped in `{% raw %}...{% endraw %}`.
 
 ### chat (Chat Dialogue Box)
 
-Display a chat-style dialogue box between different speakers, ideal for showcasing conversations with AI tools (e.g., ChatGPT, Claude, Gemini, Copilot) or users. This shortcode provides clear speaker identification, avatar, and responsive message bubbles, fully styled to match the site theme and supporting both light/dark modes.
+Display a chat-style dialogue box between different speakers, ideal for showcasing conversations with AI tools (e.g., ChatGPT, Claude, Gemini, Copilot) or users. This component provides clear speaker identification, avatar, and responsive message bubbles, fully styled to match the site theme and supporting both light/dark modes.
 
 **Usage Example:**
 
 ```markdown
-{% chat(speaker="chatgpt") %}
+{% <chat speaker="chatgpt"> %}
 Hello! I am ChatGPT, happy to help. What would you like to ask?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 Can you explain what machine learning is?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="claude") %}
+{% <chat speaker="claude"> %}
 Machine learning is a branch of AI that enables computer systems to learn and improve from data...
-{% end %}
+{% </chat> %}
 ```
 
 **Speaker Options:**
@@ -119,18 +121,18 @@ Machine learning is a branch of AI that enables computer systems to learn and im
 
 ### editor_note (Editorial Note)
 
-Display an editorial note or remark from the editor, useful for data update notices, version change notes, or editorial supplements. The shortcode displays a fixed "編按" (Editorial Note) label in Chinese, making it clear that this is an editorial remark.
+Display an editorial note or remark from the editor, useful for data update notices, version change notes, or editorial supplements. The component displays a fixed "編按" (Editorial Note) label in Chinese, making it clear that this is an editorial remark.
 
 **Usage Example:**
 
 ```markdown
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 This article is based on 2024 data, some information may have changed.
-{% end %}
+{% </alert> %}
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 The code examples in this section have been updated to the latest API version.
-{% end %}
+{% </alert> %}
 ```
 
 **Customization:**
@@ -143,17 +145,17 @@ The code examples in this section have been updated to the latest API version.
 Wrap the content with a element tag with a color attribute. The default element is `span`. Supports optional `halo` parameter for glowing text effect.
 
 ```markdown
-{{ color(body="some text", color="orange", element="p") }}
+{% <color color="orange" element="p"> %}some text{% </color> %}
 ```
 
 ```markdown
-{% color(color="orange", element="div") %}
+{% <color color="orange" element="div"> %}
 Some orange text in a div element
-{% end %}
+{% </color> %}
 ```
 
 ```markdown
-{{ color(body="glowing orange text", color="orange", halo=true) }}
+{% <color color="orange" halo={true}> %}glowing orange text{% </color> %}
 ```
 
 ### cr (color red)
@@ -161,17 +163,17 @@ Some orange text in a div element
 Supports `element` parameter (default: `span`) and optional `halo` parameter for glowing text effect.
 
 ```markdown
-{{ cr(body="some red text") }}
+{% <cr> %}some red text{% </cr> %}
 ```
 
 ```markdown
-{% cr() %}
+{% <cr> %}
 Some red text
-{% end %}
+{% </cr> %}
 ```
 
 ```markdown
-{{ cr(body="glowing red text", halo=true) }}
+{% <cr halo={true}> %}glowing red text{% </cr> %}
 ```
 
 ### cg (color green)
@@ -179,29 +181,29 @@ Some red text
 Supports `element` parameter (default: `span`) and optional `halo` parameter for glowing text effect.
 
 ```markdown
-{{ cg(body="some green text") }}
+{% <cg> %}some green text{% </cg> %}
 ```
 
 ```markdown
-{% cg() %}
+{% <cg> %}
 Some green text
-{% end %}
+{% </cg> %}
 ```
 
 ```markdown
-{{ cg(body="glowing green text", halo=true) }}
+{% <cg halo={true}> %}glowing green text{% </cg> %}
 ```
 
 ### ch (Hide content with spoiler)
 
 ```markdown
-{{ ch(body="some hidden text") }}
+{% <ch> %}some hidden text{% </ch> %}
 ```
 
 ```markdown
-{% ch() %}
+{% <ch> %}
 Some hidden text
-{% end %}
+{% </ch> %}
 ```
 
 ### image (Overwrite Duckquill)
@@ -232,7 +234,7 @@ Some hidden text
 > Since the [zola built-in resize_image()](https://www.getzola.org/documentation/content/image-processing/) does not seems to support resizing animated images, the `no_srcset` parameter _SHOULD_ be used to bypass the image processing.
 
 ```
-{{ image(url="preview.jpg", alt="Some preview image", no_hover=true) }}
+{{<image url="preview.jpg" alt="Some preview image" no_hover={true} />}}
 ```
 
 ## Mermaid (Diagram)

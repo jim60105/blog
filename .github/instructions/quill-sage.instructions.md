@@ -75,25 +75,25 @@ Update the articles to add green and red color for pros and cons. Also add Bold 
 Use this for cr (color red)
 
 ```markdown
-{{ cr(body="some red text") }}
+{% <cr> %}some red text{% </cr> %}
 ```
 
 ```markdown
-{% cr() %}
+{% <cr> %}
 Some red text
-{% end %}
+{% </cr> %}
 ```
 
 Use this for cg (color green)
 
 ```markdown
-{{ cg(body="some green text") }}
+{% <cg> %}some green text{% </cg> %}
 ```
 
 ```markdown
-{% cg() %}
+{% <cg> %}
 Some green text
-{% end %}
+{% </cg> %}
 ```
 
 ## Tone and Style
@@ -104,13 +104,13 @@ Some green text
 ## Output Format Requirements
 
 - Use natural paragraphs and necessary ## and ### subheadings. Avoid excessive bullet points.
-- Use <figure> with {{ image() }} shortcode instead of ![markdown image format}()
+- Use <figure> with the {{<image />}} component instead of ![markdown image format}()
   <figure>
-  {{ image(url="preview.jpg", alt="Describe the image") }}
+  {{<image url="preview.jpg" alt="Describe the image" />}}
   <figcaption>Image with an alt text.</figcaption>
   </figure>
   
-  {{ image() }} params:
+  {{<image />}} params:
   - `url`: URL to an image.
   - `alt`: Alt text, same as if the text were inside square brackets in Markdown.
   - `href`: URL to link to when the image is clicked. If not provided, defaults to the image URL.
@@ -149,7 +149,7 @@ Some green text
 - Use `[//]: # (TODO: add the image content)` to indicate where to insert an image, and describe the image content (as this will be used by a text-to-image service later). This should take higher priority than the mermaid diagram when deciding which to use.
 - Use markdown reference-style links for external sources only, not for internal links. Each reference link should appear only once in the article.
 - Format all reference-style links using markdown so they display as "links." Use the webpage title (curl fetch it!) as the link text for each reference-style link.
-- Design with conversations between user and Jim and paragraphs to vividly article using {% chat(speaker="user") %} and {% chat(speaker="jim") %}.
+- Design with conversations between user and Jim and paragraphs to vividly article using {% <chat speaker="user"> %} and {% <chat speaker="jim"> %}.
 - Use inverted pyramid structure (placing the most important 5W1H at the beginning), emphasizing conciseness, objectivity, and clarity; avoid overly promotional language, use data and case studies to increase persuasiveness, and incorporate attention-grabbing headlines and multimedia.
 - The opening should start with paragraph and states the core conclusion and scope. The subsequent paragraph provides supporting evidence and limitations. The closing paragraph must not use slogan-style endings.
 

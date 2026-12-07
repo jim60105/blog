@@ -5,7 +5,7 @@
 	<meta name="apple-mobile-web-app-title" content="{% include "partials/title.html" %}"/>
 	<link rel="manifest" href="/site.webmanifest"/>
 
-	{%- if page.extra.banner -%}
+	{%- if page?.extra?.banner -%}
 		<link rel="preload" href="{%- include 'partials/banner.html' -%}" as="image"/>
 	{%- endif -%}
 
@@ -15,28 +15,22 @@
 	<script>
 		setTimeout(() => {
 if (tracking) {
-tracking("{{ config.extra.tracking.ga }}", "{{ config.extra.tracking.clarity }}", "{{ config.extra.tracking.cloudflare_rum }}");
+tracking("{{ config.extra.tracking?.ga or "" }}", "{{ config.extra.tracking?.clarity or "" }}", "{{ config.extra.tracking?.cloudflare_rum or "" }}");
 }
 }, 500);
 	</script>
 {% endblock head %}
 
 {% block body %}
-	{%- if config.extra.nav.links %}
+	{%- if config.extra.nav?.links %}
 		{% include "partials/nav.html" %}
 	{%- endif %}
-	{%- if config.extra.toc_sidebar or page.extra.toc_sidebar or section.extra.toc_sidebar -%}
-		<div id="sidebar">
-			<div>
-				{%- include "partials/toc.html" -%}
-			</div>
-		</div>
-	{%- endif -%}
+	{% include "partials/sidebar.html" %}
 	<main id="main-content">
 		{% block custom %}{% endblock custom %}
-		{%- if page.extra.go_to_top or section.extra.go_to_top -%}
+		{%- if page?.extra?.go_to_top or section?.extra?.go_to_top -%}
 			<div id="buttons-container">
-				<a id="go-to-top" href="#top" title="{{ macros_translate::translate(key='go_to_top', default='Go to Top', language_strings=language_strings) }}">
+				<a id="go-to-top" href="#top" title="{{ <translate key="go_to_top" default="Go to Top" language_strings /> }}">
 					<i class="icon"></i>
 				</a>
 			</div>

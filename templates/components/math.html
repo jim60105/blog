@@ -1,4 +1,4 @@
-{% set expression = body | trim %}
+{% component math(display=false) %}{% set expression = body | trim %}
 {% if display %}
 	<div>\[
 		{{ expression | safe }}
@@ -6,3 +6,4 @@
 {% else %}
 	\({{ expression | safe }}\)
 {% endif %}
+{% endcomponent math %}

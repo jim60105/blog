@@ -1,0 +1,5 @@
+{% component ch(element="span", ...rest) %}
+<{{element}} class="spoiler">
+	{{ body | safe }}
+</{{element}}>
+{%- endcomponent ch -%}

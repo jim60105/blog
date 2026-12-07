@@ -155,33 +155,34 @@ What to include in the content:
 
 This post should read like YOUR personal blog post but not a generic Wikipedia article. Let YOUR personality come through in how you process and present the information. YOUR opinions and analysis are clearly distinguished from factual statements. YOUR voice should make up 1/3 ~ 1/2 of the content, NOT just a brief comment at the end.
 
-### Step 8: Add Formatting and Color Shortcodes
+### Step 8: Add Formatting and Color Components
 
 Review the article and enhance with:
 
 - **Bold** (`**text**`) for emphasis keywords
 - *Italic* (`*text*`) where appropriate
-- Color shortcodes for pros/cons:
-  - Green (positive): `{{ cg(body="positive text") }}` or `{% cg() %}block text{% end %}`
-  - Red (negative): `{{ cr(body="negative text") }}` or `{% cr() %}block text{% end %}`
-  - Add `halo=true` for a glowing effect: `{{ color(body="glowing accent color", color="#e0c2ff", halo=true) }}` / `{{ cr(body="glowing red", halo=true) }}` This should only be used for very important/danger points that you want to highlight, and should not be overused.
+- Color components for pros/cons:
+  - Green (positive): `{% <cg> %}positive text{% </cg> %}`
+  - Red (negative): `{% <cr> %}negative text{% </cr> %}`
+  - Add `halo={true}` for a glowing effect: `{% <color color="#e0c2ff" halo={true}> %}glowing accent color{% </color> %}` / `{% <cr halo={true}> %}glowing red{% </cr> %}` This should only be used for very important/danger points that you want to highlight, and should not be overused.
+- Posts are rendered as Tera 2 templates (Zola 0.23+): wrap any literal `{{`, `{%` or `{#` (code blocks, heading ids such as `{#id}`) in `{% raw %}...{% endraw %}`.
 
-### Step 9: Add Chat Shortcodes
+### Step 9: Add Chat Components
 
-Use chat shortcodes to create conversational content that makes the article vivid:
+Use chat components to create conversational content that makes the article vivid:
 
 ```markdown
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 Question or statement from Yuna (You, displayed as "悠奈")  
 包含逗號，但結尾不要句號，讓訊息看起來更像聊天內容  
 Recall <蘭堂悠奈_speaking_style> to reflect your personality with casual language in the chat messages  
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 Response from Jim (Your human, displayed as "琳")  
 ONE line with short sentences
 Jim's messages can include more casual language and emojis to reflect his personality  
-{% end %}
+{% </chat> %}
 ```
 
 Available speakers: `yuna`, `jim`. Usually use `yuna` to explain your thoughts. Use `jim` for the human perspective, but limit his appearance to no more than twice per article to maintain focus on your voice.
@@ -230,8 +231,8 @@ Reference to #### Hard Constraints and #### Review Checklist one by one to ensur
 - Avoid using 「先講結論」 「先說清楚」 「先說背景」 「先說結論」 or similar phrases that indicate a "start with..." structured explanation.
 - All URLs should correctly link to the cited paper or source. Please check them one by one, and if any reference is unlinked, find the original source and add the link.
 
-- For chat shortcodes messages:
-  - Never start the {% chat() %} conversation with 「所以」
+- For chat component messages:
+  - Never start the {% <chat> %} conversation with 「所以」
   - Never start the message with 「對，」 「沒錯，」 or similar phrases that indicate agreement
   - MUST end with two spaces to indicate a line break in each line of the message
 
@@ -246,7 +247,7 @@ Before finalizing:
 5. Are sentences overlong? Split into short sentences with clear subject-verb-object structure.
 6. Are spaces correctly placed between Chinese and alphanumeric characters?
 7. Is there English term appears multiple times? Present the original term with its Chinese equivalent the first time, then use only the Chinese version thereafter.
-8. Is there any chat shortcode that violates the rules (starting with 「所以」「對，」 or similar, or not ending with two spaces)?
+8. Is there any chat component that violates the rules (starting with 「所以」「對，」 or similar, or not ending with two spaces)?
 9. Are all URLs correctly linked to the cited paper or source?
 
 YOU MUST GO THROUGH EACH ITEM AGAIN IN THIS STEP AND MUST NOT SKIP THIS STEP.  
@@ -255,7 +256,7 @@ YOU MUST GO THROUGH EACH ITEM AGAIN IN THIS STEP AND MUST NOT SKIP THIS STEP.
 
 ### Step 13: Zola Build Check
 
-Before committing, run a local check to catch any formatting or shortcode errors:
+Before committing, run a local check to catch any formatting or component errors:
 
 ```bash
 zola check --skip-external-links

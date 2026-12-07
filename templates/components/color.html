@@ -1,0 +1,11 @@
+{% component color(color="", element="span", halo=false, ...rest) %}
+{%- if halo -%}
+	<{{element}} style="color: white; text-shadow: 0 0 5px {{ color }}, 0 0 8px {{ color }}, 0 0 10px {{ color }}, 0 0 15px {{ color }}, 0 0 40px {{ color }}, 0 0 70px {{ color }};">
+		{{ body }}
+	</{{element}}>
+{%- else -%}
+	<{{element}} style="color: {{ color }}">
+		{{ body }}
+	</{{element}}>
+{%- endif -%}
+{%- endcomponent color -%}

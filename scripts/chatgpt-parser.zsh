@@ -652,7 +652,7 @@ extract_answers() {
             select(.content | length > 10) |
             select(.content | startswith("{") and contains("task_violates_safety_guidelines") | not) |
             (if .role == "user" then "user" else "chatgpt" end) as $speaker |
-            "{% chat(speaker=\"\($speaker)\") %}\n\(.content)\n{% end %}"
+            "{% <chat speaker=\"\($speaker)\"> %}\n\(.content)\n{% </chat> %}"
         ' 2>/dev/null | paste -sd '\n\n' -)
     else
         # Fallback to tr for basic control character filtering
@@ -662,7 +662,7 @@ extract_answers() {
             select(.content | length > 10) |
             select(.content | startswith("{") and contains("task_violates_safety_guidelines") | not) |
             (if .role == "user" then "user" else "chatgpt" end) as $speaker |
-            "{% chat(speaker=\"\($speaker)\") %}\n\(.content)\n{% end %}"
+            "{% <chat speaker=\"\($speaker)\"> %}\n\(.content)\n{% </chat> %}"
         ' 2>/dev/null | paste -sd '\n\n' -)
     fi
     

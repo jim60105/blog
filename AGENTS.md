@@ -33,7 +33,7 @@
 
 ### 技術架構
 
-- **靜態網站產生器**：Zola (需 0.20.0+)
+- **靜態網站產生器**：Zola (需 0.23.0+)
 - **主題**：Duckquill（MIT 授權）
 - **樣式系統**：Sass/SCSS
 - **範本引擎**：Tera
@@ -69,7 +69,7 @@
 > - 琳.tw 內容來自 [jim60105/blog-content](https://github.com/jim60105/blog-content)
 > - 聆.tw 內容來自 [bot0419/ai-talks-content](https://github.com/bot0419/ai-talks-content)
 
-- 使用 Tera 範本語法 (類似 Jinja2)
+- 使用 Tera 2 範本語法 (類似 Jinja2)，Zola 0.23 起 shortcode 已改為 Tera component
 - 範本檔案位於 `templates/` 目錄
 - 主要繼承自 `duckquill/templates/base.html`
 - 自訂 partials 放在 `templates/partials/`
@@ -104,7 +104,7 @@
 - `templates/partials/head.html` - 重新安排 meta 標籤順序，加入 SEO 優化
 - `templates/partials/open_graph.html` - 獨立的 Open Graph 標籤管理
 - `templates/partials/nav.html` - 修改 Feed 按鈕為複製功能
-- `templates/shortcodes/image.html` - 響應式圖片支援 (srcset)
+- `templates/components/image.html` - 響應式圖片支援 (srcset)
 
 ### 新增的功能性檔案
 
@@ -118,14 +118,14 @@
 - `sass/with-ai.scss` - AI 標章浮動樣式
 - `sass/badge.scss` - 徽章顯示樣式
 
-## Shortcodes 使用
+## Components 使用
 
-### 自訂 Shortcodes
+### 自訂 Components
 
-- `{{ color(color="...", body="...") }}` - 文字顏色
-- `{{ image(url="...", alt="...", no_srcset=true) }}` - 響應式圖片
-- `{{ youtube(id="...") }}` - 安全的 YouTube 嵌入
-- `{{ video(url="...", alt="...", controls=true) }}` - 影片播放器
+- `{% <color color="..."> %}...{% </color> %}` - 文字顏色
+- `{{<image url="..." alt="..." no_srcset={true} />}}` - 響應式圖片
+- `{{<youtube id="..." />}}` - 安全的 YouTube 嵌入
+- `{{<video url="..." alt="..." controls={true} />}}` - 影片播放器
 
 ### 特殊標記
 

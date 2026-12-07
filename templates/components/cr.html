@@ -1,0 +1,9 @@
+{% component cr(element="span", halo=false, ...rest) %}
+{%- if halo -%}
+	<{{element}} style="color: white; text-shadow: 0 0 5px var(--red-fg), 0 0 8px var(--red-fg), 0 0 10px var(--red-fg), 0 0 15px var(--red-fg), 0 0 40px var(--red-fg), 0 0 70px var(--red-fg);">
+		{{ body }}
+	</{{element}}>
+{%- else -%}
+	<{{element}} class="danger">{{ body }}</{{element}}>
+{%- endif -%}
+{%- endcomponent cr -%}

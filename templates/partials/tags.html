@@ -5,7 +5,7 @@
 			{%- for tag in terms.items -%}
 				<li>
 					<small>
-						<a href="{{ get_taxonomy_url(kind='tags', name=tag.name, lang=lang) }}">
+						<a href="{{ get_taxonomy_url(kind='tags', term=tag.name, lang=lang) }}">
 							<span class="tag">{{ tag.name }}</span>
 							<span class="count">{{ tag.pages | length }}</span>
 						</a>

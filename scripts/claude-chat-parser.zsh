@@ -336,7 +336,7 @@ extract_answers() {
         
         if [[ "$sender" == "human" && -n "$message_text" && "$message_text" != "null" ]]; then
             # Add human message chat block
-            local human_block="{% chat(speaker=\"jim\") %}\n$message_text\n{% end %}"
+            local human_block="{% <chat speaker=\"jim\"> %}\n$message_text\n{% </chat> %}"
             if [[ -n "$all_answers" ]]; then
                 all_answers="$all_answers\n\n$human_block"
             else
@@ -344,7 +344,7 @@ extract_answers() {
             fi
         elif [[ "$sender" == "assistant" && -n "$message_text" && "$message_text" != "null" ]]; then
             # Add assistant message chat block
-            local assistant_block="{% chat(speaker=\"claude\") %}\n$message_text\n{% end %}"
+            local assistant_block="{% <chat speaker=\"claude\"> %}\n$message_text\n{% </chat> %}"
             if [[ -n "$all_answers" ]]; then
                 all_answers="$all_answers\n\n$assistant_block"
             else

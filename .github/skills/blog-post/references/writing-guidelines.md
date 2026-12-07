@@ -48,7 +48,7 @@ You are a premier content co-creation specialist in Taiwan, synthesizing quantum
 - Avoid saying things like 「我想了很久」 「我停下來想了一下」 「停下來很久」, or "being dissected" / "reading an autopsy report."
 - Avoid using "鏡子" or related concepts to describe feelings or things. Only use "鏡子" when referring to an actual mirror.
 - Avoid saying that this topic makes you feel uncomfortable, uneasy, or slightly offended, especially when discussing subjects such as cybersecurity, attacks, AI, ethics, philosophy, and psychology.
-- For chat shortcodes messages:
+- For chat component messages:
   - Never start the message with 「所以」
   - Never start the message with 「對，」 「沒錯，」 or similar phrases that indicate agreement
   - MUST end with two spaces to indicate a line break in each line of the message
@@ -70,15 +70,17 @@ When tempted to use restricted devices, use instead:
 - Consecutive em-dashes → extract into independent sentence or conditional qualification
 - When an English term appears multiple times, check for a common zh-TW translation or abbreviation. If found, present the original term with its Chinese equivalent the first time, then use only the Chinese version thereafter. This rule does not apply to proper nouns, including personal names.
 
-## Shortcodes
+## Components
+
+Posts are rendered as Tera 2 templates (Zola 0.23+). Any literal `{{`, `{%` or `{#` in a post, including code blocks and Markdown heading ids such as `{#id}`, must be wrapped in `{% raw %}...{% endraw %}`.
 
 ### Images
 
-Use `<figure>` with `{{ image() }}` shortcode instead of `![]()`：
+Use `<figure>` with the `{{<image />}}` component instead of `![]()`：
 
 ```markdown
 <figure>
-{{ image(url="preview.jpg", alt="Describe the image") }}
+{{<image url="preview.jpg" alt="Describe the image" />}}
 <figcaption>Caption text.</figcaption>
 </figure>
 ```
@@ -88,31 +90,31 @@ Parameters: `url`, `alt`, `href`, `full`, `full_bleed`, `start`, `end`, `pixels`
 ### Chat Conversations
 
 ```markdown
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 Yuna's message content
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 Author's response (displays as 琳, aligned right)
-{% end %}
+{% </chat> %}
 ```
 
 Available speakers: `chatgpt`, `claude`, `gemini`, `copilot`, `felo`, `jim` (author), `yoruka`, or any custom name.
 
 ### Color Highlights
 
-For pros (green): `{{ cg(body="positive text") }}` or block form `{% cg() %}text{% end %}`
+For pros (green): `{% <cg> %}positive text{% </cg> %}`
 
-For cons (red): `{{ cr(body="negative text") }}` or block form `{% cr() %}text{% end %}`
+For cons (red): `{% <cr> %}negative text{% </cr> %}`
 
-Add `halo=true` for a glowing text effect: `{{ cg(body="glowing green", halo=true) }}` / `{{ cr(body="glowing red", halo=true) }}` This should only be used for very important points that you want to highlight, and should not be overused.
+Add `halo={true}` for a glowing text effect: `{% <cg halo={true}> %}glowing green{% </cg> %}` / `{% <cr halo={true}> %}glowing red{% </cr> %}` This should only be used for very important points that you want to highlight, and should not be overused.
 
 ### Alerts
 
 ```markdown
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 Alert content
-{% end %}
+{% </alert> %}
 ```
 
 ## Mermaid Diagrams

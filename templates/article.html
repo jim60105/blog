@@ -1,11 +1,9 @@
 {% extends "base.html" %}
 
 {% block content %}
-	{%- set date_format = macros_translate::translate(key="date_format", default="%B %d, %Y", language_strings=language_strings) -%}
-	{%- set date_locale = macros_translate::translate(key="date_locale", default="en_US", language_strings=language_strings) -%}
-	{%- set rel_attributes = macros_rel_attributes::rel_attributes() | trim -%}
+	{%- set date_format = <translate key="date_format" default="%B %d, %Y" language_strings /> -%}
 
-	{%- if page.extra.toc_ordered or section.extra.toc_ordered or config.extra.toc_ordered -%}
+	{%- if page?.extra?.toc_ordered or section?.extra?.toc_ordered or config.extra?.toc_ordered -%}
 		{%- set list_element = "ol" -%}
 	{%- else -%}
 		{%- set list_element = "ul" -%}
@@ -13,9 +11,9 @@
 
 	<article>
 		{%- include "partials/llm_hints.html" -%}
-		{%- if page.extra.banner -%}
+		{%- if page?.extra?.banner -%}
 			<div id="banner-container2">
-				<img id="banner" class="full-bleed{% if page.extra.banner_pixels %} pixels{% endif %}" src="{% include 'partials/banner.html' %}" {% if config.markdown.lazy_async_image %} decoding="async" loading="lazy" {% endif %}/>
+				<img id="banner" class="full-bleed{% if page.extra.banner_pixels %} pixels{% endif %}" src="{% include 'partials/banner.html' %}" {% if config.markdown?.lazy_async_image %} decoding="async" loading="lazy" {% endif %}/>
 			</div>
 		{%- endif -%}
 
@@ -23,17 +21,17 @@
 			{%- if page.date -%}
 				<p>
 					<small>
-						<time datetime="{{ page.date | date(format=' %+') }}">
-							{{- macros_translate::translate(key="published", default="Published on", language_strings=language_strings) }}
-							{{ page.date | date(format=date_format, locale=date_locale) -}}
+						<time datetime="{{ page.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
+							{{- <translate key="published" default="Published on" language_strings /> }}
+							{{ page.date | date(format=date_format) -}}
 						</time>
 						{%- if page.updated -%}
 							<span>
-								{{ config.extra.separator | default(value="•") }}
+								{{ config.extra?.separator | default(value="•") }}
 							</span>
-							<time datetime="{{ page.updated | date(format=' %+') }}">
-								{{- macros_translate::translate(key="updated", default="Updated on", language_strings=language_strings) }}
-								{{ page.updated | date(format=date_format, locale=date_locale) -}}
+							<time datetime="{{ page.updated | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
+								{{- <translate key="updated" default="Updated on" language_strings /> }}
+								{{ page.updated | date(format=date_format) -}}
 							</time>
 						{%- endif -%}
 					</small>
@@ -42,32 +40,32 @@
 
 			<h1>{{ page.title }}</h1>
 
-			{%- if page.authors or config.extra.show_reading_time -%}
+			{%- if page.authors or config.extra?.show_reading_time -%}
 				<p>
 					<small>
 						{%- if page.authors -%}
 							<span>{% include "partials/authors.html" -%}</span>
-							{%- if config.extra.show_reading_time -%}
+							{%- if config.extra?.show_reading_time -%}
 								<span>
-									{{ config.extra.separator | default(value="•") }}
+									{{ config.extra?.separator | default(value="•") }}
 								</span>
 							{%- endif -%}
 						{%- endif -%}
 
-						{%- if config.extra.show_reading_time -%}
-							<span>{{ macros_translate::translate(key="minutes_read", number=page.reading_time, default="$NUMBER minute read", language_strings=language_strings) }}</span>
+						{%- if config.extra?.show_reading_time -%}
+							<span>{{ <translate key="minutes_read" number={page.reading_time} default="$NUMBER minute read" language_strings /> }}</span>
 							{%- if page.taxonomies -%}
 								<span>
-									{{ config.extra.separator | default(value="•") }}
+									{{ config.extra?.separator | default(value="•") }}
 								</span>
 							{%- endif -%}
 						{%- endif -%}
 
-						{%- if page.extra.iscn -%}
+						{%- if page?.extra?.iscn -%}
 							<a href="https://app.like.co/view/{{ page.extra.iscn | urlencode_strict }}" target="_blank" rel="{{ rel_attributes }}">
 								<img id="iscn" src="https://static.like.co/badge/iscn/{{ page.extra.iscn }}.svg?dark=1&responsive=1#no-hover#pixels#badge" alt="View counter badge"/></a>
 							<span>
-								{{ config.extra.separator | default(value="•") }}
+								{{ config.extra?.separator | default(value="•") }}
 							</span>
 						{%- endif %}
 					</small>
@@ -79,7 +77,7 @@
 					<ul class="tags">
 						{%- for item in taxon -%}
 							<li>
-								<a class="tag" href="{{ get_taxonomy_url(kind=name, name=item, lang=lang) }}">{{ item }}</a>
+								<a class="tag" href="{{ get_taxonomy_url(kind=name, term=item, lang=lang) }}">{{ item }}</a>
 							</li>
 						{%- endfor %}
 					</ul>
@@ -91,14 +89,14 @@
 		{#- Hide the buttons-container -#}
 		{%- if false -%}
 			<div id="buttons-container">
-				{%- set show_toc = page.extra.toc | default(value=config.extra.toc | default(value=false)) -%}
+				{%- set show_toc = page?.extra?.toc | default(value=config.extra?.toc | default(value=false)) -%}
 				{%- if show_toc and page.toc | length > 0 -%}
 					<details id="toc" class="closable">
-						<summary title="{{ macros_translate::translate(key='table_of_contents', default='Table of Contents', language_strings=language_strings) }}">
+						<summary title="{{ <translate key="table_of_contents" default="Table of Contents" language_strings /> }}">
 							<i class="icon"></i>
 						</summary>
 						<div>
-							<strong class="title">{{ macros_translate::translate(key="table_of_contents", default="Table of Contents", language_strings=language_strings) }}</strong>
+							<strong class="title">{{ <translate key="table_of_contents" default="Table of Contents" language_strings /> }}</strong>
 							<div>
 								<{{list_element}}>
 									{%- for h1 in page.toc -%}
@@ -120,13 +118,13 @@
 						</div>
 					</details>
 				{%- endif -%}
-				{%- if config.extra.show_backlinks and page.backlinks | length > 0 -%}
+				{%- if config.extra?.show_backlinks and page.backlinks | length > 0 -%}
 					<details id="backlinks" class="closable">
-						<summary title="{{ macros_translate::translate(key='backlinks', default='Backlinks', language_strings=language_strings) }}">
+						<summary title="{{ <translate key="backlinks" default="Backlinks" language_strings /> }}">
 							<i class="icon"></i>
 						</summary>
 						<div>
-							<strong class="title">{{ macros_translate::translate(key="backlinks", default="Backlinks", language_strings=language_strings) }}</strong>
+							<strong class="title">{{ <translate key="backlinks" default="Backlinks" language_strings /> }}</strong>
 							<div>
 								<ul>
 									{%- for backlink in page.backlinks -%}
@@ -139,16 +137,16 @@
 						</div>
 					</details>
 				{%- endif -%}
-				<a id="go-to-top" href="#top" title="{{ macros_translate::translate(key='go_to_top', default='Go to Top', language_strings=language_strings) }}">
+				<a id="go-to-top" href="#top" title="{{ <translate key="go_to_top" default="Go to Top" language_strings /> }}">
 					<i class="icon"></i>
 				</a>
-				{%- if config.extra.show_share_button -%}
-					<a id="share" href="https://shareopenly.org/share/?url={{ page.permalink }}&text={{ page.description | urlencode }}" rel="{{ rel_attributes }}" title="{{ macros_translate::translate(key='share', default='Share', language_strings=language_strings) }}">
+				{%- if config.extra?.show_share_button -%}
+					<a id="share" href="https://shareopenly.org/share/?url={{ page.permalink }}&text={{ page.description | urlencode }}" rel="{{ rel_attributes }}" title="{{ <translate key="share" default="Share" language_strings /> }}">
 						<i class="icon"></i>
 					</a>
 				{%- endif -%}
-				{%- if config.extra.issues_url -%}
-					<a id="issue" href="{{ config.extra.issues_url }}" rel="{{ rel_attributes }}" title="{{ macros_translate::translate(key='file_an_issue', default='File an Issue', language_strings=language_strings) }}">
+				{%- if config.extra?.issues_url -%}
+					<a id="issue" href="{{ config.extra.issues_url }}" rel="{{ rel_attributes }}" title="{{ <translate key="file_an_issue" default="File an Issue" language_strings /> }}">
 						<i class="icon"></i>
 					</a>
 				{%- endif -%}
@@ -157,9 +155,9 @@
 
 		{%- include "partials/statements.html" -%}
 
-		{%- if page.extra.toc_inline -%}
+		{%- if page?.extra?.toc_inline -%}
 			{%- include "partials/toc.html" -%}
-		{%- elif config.extra.toc_inline -%}
+		{%- elif config.extra?.toc_inline -%}
 			{%- include "partials/toc.html" -%}
 		{%- endif -%}
 
@@ -170,23 +168,23 @@
 		{%- include "partials/prompt_injection.html" -%}
 	</article>
 
-	{%- if page.extra.comments.id -%}
+	{%- if page?.extra?.comments?.id -%}
 		<hr/>
 		{%- include "partials/comments.html" -%}
 	{%- endif -%}
 
-	{%- if page.lower or page.higher -%}
+	{%- if page?.lower or page?.higher -%}
 		<hr/>
 		<nav id="post-nav">
 			{%- if page.higher -%}
 				<a class="post-nav-item post-nav-prev" href="{{ page.higher.permalink }}">
-					<div class="nav-arrow">{{ macros_translate::translate(key="previous", default="Previous", language_strings=language_strings) }}</div>
+					<div class="nav-arrow">{{ <translate key="previous" default="Previous" language_strings /> }}</div>
 					<span class="post-title">{{ page.higher.title }}</span>
 				</a>
 			{%- endif -%}
 			{%- if page.lower -%}
 				<a class="post-nav-item post-nav-next" href="{{ page.lower.permalink }}">
-					<div class="nav-arrow">{{ macros_translate::translate(key="next", default="Next", language_strings=language_strings) }}</div>
+					<div class="nav-arrow">{{ <translate key="next" default="Next" language_strings /> }}</div>
 					<span class="post-title">{{ page.lower.title }}</span>
 				</a>
 			{%- endif -%}

@@ -1,10 +1,10 @@
-{%- if page.extra.comments.host -%}
+{%- if page.extra.comments?.host -%}
 	{%- set host = page.extra.comments.host -%}
 {%- else -%}
 	{%- set host = config.extra.comments.host -%}
 {%- endif -%}
 
-{%- if page.extra.comments.user -%}
+{%- if page.extra.comments?.user -%}
 	{%- set user = page.extra.comments.user -%}
 {%- else %}
 	{%- set user = config.extra.comments.user -%}
@@ -12,46 +12,46 @@
 
 {%- set id = page.extra.comments.id -%}
 
-{%- set date_locale = macros_translate::translate(key="date_locale", default="en-US", language_strings=language_strings) | replace(from="_", to="-") -%}
+{%- set date_locale = <translate key="date_locale" default="en-US" language_strings /> | replace(from="_", to="-") -%}
 
-<span id="blog-post-author-text" class="hidden">{{ macros_translate::translate(key="blog_post_author", default="Blog post author", language_strings=language_strings) }}</span>
-<span id="renotes-from-text" class="hidden">{{ macros_translate::translate(key="renotes_from", default="Renotes from $INSTANCE", language_strings=language_strings) }}</span>
+<span id="blog-post-author-text" class="hidden">{{ <translate key="blog_post_author" default="Blog post author" language_strings /> }}</span>
+<span id="renotes-from-text" class="hidden">{{ <translate key="renotes_from" default="Renotes from $INSTANCE" language_strings /> }}</span>
 <span id="date-locale" class="hidden">{{ date_locale }}</span>
-<span id="reactions-from-text" class="hidden">{{ macros_translate::translate(key="reactions_from", default="Reactions from $INSTANCE", language_strings=language_strings) }}</span>
+<span id="reactions-from-text" class="hidden">{{ <translate key="reactions_from" default="Reactions from $INSTANCE" language_strings /> }}</span>
 <span id="host" class="hidden">{{ host }}</span>
 <span id="id" class="hidden">{{ id }}</span>
-<span id="loading-text" class="hidden">{{ macros_translate::translate(key="loading", default="Loading", language_strings=language_strings) }}…</span>
-<span id="no-comments-text" class="hidden">{{ macros_translate::translate(key="no_comments", default="No Comments yet :/", language_strings=language_strings) }}</span>
+<span id="loading-text" class="hidden">{{ <translate key="loading" default="Loading" language_strings /> }}…</span>
+<span id="no-comments-text" class="hidden">{{ <translate key="no_comments" default="No Comments yet :/" language_strings /> }}</span>
 <span id="rel-attributes" class="hidden">{{ rel_attributes }}</span>
-<span id="reload-text" class="hidden">{{ macros_translate::translate(key="reload", default="Reload", language_strings=language_strings) }}</span>
-<span id="sensitive-text" class="hidden">{{ macros_translate::translate(key="sensitive", default="Sensitive Content", language_strings=language_strings) }}</span>
+<span id="reload-text" class="hidden">{{ <translate key="reload" default="Reload" language_strings /> }}</span>
+<span id="sensitive-text" class="hidden">{{ <translate key="sensitive" default="Sensitive Content" language_strings /> }}</span>
 <span id="user" class="hidden">{{ user }}</span>
-<span id="view-comment-text" class="hidden">{{ macros_translate::translate(key="view_comment", default="View Comment At", language_strings=language_strings) }}</span>
-<span id="view-profile-text" class="hidden">{{ macros_translate::translate(key="view_profile", default="View Profile At", language_strings=language_strings) }}</span>
+<span id="view-comment-text" class="hidden">{{ <translate key="view_comment" default="View Comment At" language_strings /> }}</span>
+<span id="view-profile-text" class="hidden">{{ <translate key="view_profile" default="View Profile At" language_strings /> }}</span>
 
-{%- if config.markdown.lazy_async_image %}
+{%- if config.markdown?.lazy_async_image %}
 	<span id="lazy-async-image" class="hidden">true</span>
 {%- else -%}
 	<span id="lazy-async-image" class="hidden">false</span>
 {%- endif %}
 
 <section id="comments">
-	{%- if config.extra.comments.show_qr -%}
-		<img id="qrcode" class="pixels no-hover" title="{{ macros_translate::translate(key='comments_qr', default='QR code to a Misskey post', language_strings=language_strings) }}" {%- if config.markdown.lazy_async_image -%} decoding="async" loading="lazy" {%- endif -%} src="https://api.qrserver.com/v1/create-qr-code/?data=https://{{ host }}/notes/{{ id }}"/>
+	{%- if config.extra.comments?.show_qr -%}
+		<img id="qrcode" class="pixels no-hover" title="{{ <translate key="comments_qr" default="QR code to a Misskey post" language_strings /> }}" {%- if config.markdown?.lazy_async_image -%} decoding="async" loading="lazy" {%- endif -%} src="https://api.qrserver.com/v1/create-qr-code/?data=https://{{ host }}/notes/{{ id }}"/>
 	{%- endif -%}
-	<h2>{{ macros_translate::translate(key="comments", default="Comments", language_strings=language_strings) }}</h2>
-	<p>{{ macros_translate::translate(key="comments_description", default="You can comment on this blog post by publicly replying to this post using a Misskey or other ActivityPub/Fediverse account. Known non-private replies are displayed below.", language_strings=language_strings) }}</p>
+	<h2>{{ <translate key="comments" default="Comments" language_strings /> }}</h2>
+	<p>{{ <translate key="comments_description" default="You can comment on this blog post by publicly replying to this post using a Misskey or other ActivityPub/Fediverse account. Known non-private replies are displayed below." language_strings /> }}</p>
 	<div class="buttons">
 		<button id="load-comments">
-			{{- macros_translate::translate(key="load_comments", default="Load Comments", language_strings=language_strings) -}}
+			{{- <translate key="load_comments" default="Load Comments" language_strings /> -}}
 		</button>
 		<a class="colored external" href="https://{{ host }}/notes/{{ id }}" rel="{{ rel_attributes }}">
-			{{- macros_translate::translate(key="open_post", default="Open Post", language_strings=language_strings) -}}
+			{{- <translate key="open_post" default="Open Post" language_strings /> -}}
 		</a>
 	</div>
 	<div id="comments-wrapper">
 		<noscript>
-			<p>{{ macros_translate::translate(key="comments_noscript", default="Loading comments relies on JavaScript. Try enabling JavaScript and reloading, or visit the original post on Misskey.", language_strings=language_strings) }}</p>
+			<p>{{ <translate key="comments_noscript" default="Loading comments relies on JavaScript. Try enabling JavaScript and reloading, or visit the original post on Misskey." language_strings /> }}</p>
 		</noscript>
 	</div>
 </section>

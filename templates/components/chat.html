@@ -1,3 +1,4 @@
+{% component chat(speaker="user", avatar="", align="", color="", index=0) %}
 {%- if speaker == "chatgpt" -%}
 	{%- set speaker_name = "ChatGPT" -%}
 	{%- set speaker_avatar = "/avatars/chatgpt.svg" -%}
@@ -44,7 +45,7 @@
 	{%- set speaker_align = "left" -%}
 	{%- set speaker_color = "#e9a1b1" -%}
 {%- else -%}
-	{%- if speaker is defined and not "user"-%}
+	{%- if speaker and speaker != "user" -%}
 		{%- set speaker_name = speaker -%}
 	{%- else -%}
 		{%- set speaker_name  = "User" -%}
@@ -54,24 +55,24 @@
 	{%- set speaker_color = "white" -%}
 {%- endif -%}
 
-{%- if avatar is defined -%}
+{%- if avatar -%}
 	{%- set speaker_avatar = avatar -%}
 {%- endif -%}
 
-{%- if align is defined -%}
+{%- if align -%}
 	{%- set speaker_align = align -%}
 {%- endif -%}
 
-{%- if color is defined -%}
+{%- if color -%}
 	{%- set speaker_color = color -%}
 {%- endif -%}
 
-<div class="chat-message chat-message--{{ speaker_align }}" role="article" aria-labelledby="chat-speaker-{{ loop.index0 | default(value=" 0") }}">
+<div class="chat-message chat-message--{{ speaker_align }}" role="article" aria-labelledby="chat-speaker-{{ index }}">
 	<div class="chat-message__avatar">
 		<img src="{{ speaker_avatar }}" alt="{{ speaker_name }} avatar" class="chat-avatar no-hover" width="40" height="40" loading="lazy" decoding="async"/>
 	</div>
 	<div class="chat-message__content">
-		<div class="chat-speaker" id="chat-speaker-{{ loop.index0 | default(value=" 0") }}" style="color: {{ speaker_color }}">
+		<div class="chat-speaker" id="chat-speaker-{{ index }}" style="color: {{ speaker_color }}">
 			{{ speaker_name }}
 		</div>
 		<div class="chat-bubble chat-bubble--{{ speaker_align }}">
@@ -79,3 +80,4 @@
 		</div>
 	</div>
 </div>
+{%- endcomponent chat -%}
