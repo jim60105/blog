@@ -1,9 +1,11 @@
-{% component math(display=false) %}{% set expression = body | trim %}
-{% if display %}
-	<div>\[
-		{{ expression | safe }}
-		\]</div>
-{% else %}
-	\({{ expression | safe }}\)
-{% endif %}
-{% endcomponent math %}
+{% component math(display=false) %}
+{#- Component output is parsed by Markdown in Zola 0.23+: keep it unindented so it is not turned into a code block. -#}
+{%- set expression = body | trim -%}
+{%- if display -%}
+<div>\[
+{{ expression | safe }}
+\]</div>
+{%- else -%}
+\({{ expression | safe }}\)
+{%- endif -%}
+{%- endcomponent math -%}

@@ -38,7 +38,7 @@
 
 {%- if no_srcset -%}
 	{#- Display the image as it is -#}
-	<img class="{{ image_classes }}" {%- if alt -%} alt="{{ alt }}" {%- endif -%} src="{{ url }}" {%- if config.markdown?.lazy_async_image -%} decoding="async" loading="lazy" {%- endif -%}/>
+	<img class="{{ image_classes }}" {%- if alt %} alt="{{ alt }}"{% endif %} src="{{ url }}" {%- if config.markdown?.lazy_async_image %} decoding="async" loading="lazy"{% endif %}/>
 {%- else -%}
 	{%- set image_url = url -%}
 
@@ -91,8 +91,6 @@
 	{%- endfor -%}
 
 	{#- Display the image -#}
-	<a href="{{ (href or image_url) | safe }}" target="_blank">
-		<img class="{{ image_classes }}" {%- if alt -%} alt="{{ alt }}" {%- endif -%} src="{{ url }}" srcset="{{ srcset_list | join(sep=", ") | safe }}" sizes="(max-width: {{ image_default_size }}px) 100vw, {{ image_default_size }}px" {%- if config.markdown?.lazy_async_image -%} decoding="async" loading="lazy" {%- endif -%}/>
-	</a>
+	<a href="{{ (href or image_url) | safe }}" target="_blank"><img class="{{ image_classes }}" {%- if alt %} alt="{{ alt }}"{% endif %} src="{{ url }}" srcset="{{ srcset_list | join(sep=", ") | safe }}" sizes="(max-width: {{ image_default_size }}px) 100vw, {{ image_default_size }}px" {%- if config.markdown?.lazy_async_image %} decoding="async" loading="lazy"{% endif %}/></a>
 {%- endif -%}
 {%- endcomponent image -%}

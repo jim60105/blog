@@ -67,17 +67,16 @@
 	{%- set speaker_color = color -%}
 {%- endif -%}
 
+{#- Component output is parsed by Markdown in Zola 0.23+: keep the HTML unindented and free of blank lines,
+    otherwise the HTML block ends early and the rest is rendered as an indented code block. -#}
+{%- set rendered_body = body | trim | markdown | trim | regex_replace(pattern="(?m)^[ \t]*$", rep="<!---->") -%}
 <div class="chat-message chat-message--{{ speaker_align }}" role="article" aria-labelledby="chat-speaker-{{ index }}">
-	<div class="chat-message__avatar">
-		<img src="{{ speaker_avatar }}" alt="{{ speaker_name }} avatar" class="chat-avatar no-hover" width="40" height="40" loading="lazy" decoding="async"/>
-	</div>
-	<div class="chat-message__content">
-		<div class="chat-speaker" id="chat-speaker-{{ index }}" style="color: {{ speaker_color }}">
-			{{ speaker_name }}
-		</div>
-		<div class="chat-bubble chat-bubble--{{ speaker_align }}">
-			{{ body | trim | markdown | safe }}
-		</div>
-	</div>
+<div class="chat-message__avatar"><img src="{{ speaker_avatar }}" alt="{{ speaker_name }} avatar" class="chat-avatar no-hover" width="40" height="40" loading="lazy" decoding="async"/></div>
+<div class="chat-message__content">
+<div class="chat-speaker" id="chat-speaker-{{ index }}" style="color: {{ speaker_color }}">{{ speaker_name }}</div>
+<div class="chat-bubble chat-bubble--{{ speaker_align }}">
+{{ rendered_body | safe }}
+</div>
+</div>
 </div>
 {%- endcomponent chat -%}
