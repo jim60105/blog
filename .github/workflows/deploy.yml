@@ -23,7 +23,7 @@ jobs:
     name: Deploy ${{ matrix.site.display_name }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: jim60105/blog
           ref: master
@@ -67,7 +67,7 @@ jobs:
         run: zola build
 
       - name: Deploy ${{ matrix.site.name }} to Cloudflare Workers
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
