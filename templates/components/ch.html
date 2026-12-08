@@ -1,5 +1,4 @@
 {% component ch(element="span", ...rest) %}
-<{{element}} class="spoiler">
-	{{ body | safe }}
-</{{element}}>
+{#- Component output is parsed by Markdown in Zola 0.23+: keep it on one line so it stays inline, also inside blockquotes. -#}
+<{{element}} class="spoiler">{{ body | trim | safe }}</{{element}}>
 {%- endcomponent ch -%}

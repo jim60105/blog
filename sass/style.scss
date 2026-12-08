@@ -144,6 +144,11 @@ main {
         color: var(--fg-muted-5);
       }
 
+      // Keep code blocks left-aligned inside centered quotes
+      & pre {
+        text-align: start;
+      }
+
       & > p {
         margin-block-start: 0.5em;
         margin-block-end: 0.5em;
