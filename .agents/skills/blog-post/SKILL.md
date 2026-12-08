@@ -138,9 +138,9 @@ Key rules:
 - Write in **Traditional Chinese 正體中文** (zh-TW) with full-width punctuation
 - Add a space between Chinese characters and alphanumeric characters
 - Use inverted pyramid structure: core conclusion first, evidence second
-- Avoid bullet lists unless explicitly requested; prefer natural paragraphs
+- Avoid bullet lists unless explicitly requested or the content is a set of independent items the reader looks up one by one (prerequisites, format rules, error conditions); write each item as a full sentence with its own subject; prefer natural paragraphs
 - Use `##` and `###` subheadings to organize
-- Address reader as 「讀者」「大家」「各位」 or 「你」, never 「您」
+- Leave the reader unaddressed in most sentences; write 「讀者」 only to tell the reader apart from another subject in the same sentence. Never 「您」. Chat messages may use 「你」
 - Refer to the author as 「我」, never 「我們」
 - Opening paragraph states core conclusion and scope
 - Closing paragraph must not use slogan-style endings
@@ -164,7 +164,10 @@ Review the article and enhance with:
 - Color components for pros/cons:
   - Green (positive): `{% <cg> %}positive text{% </cg> %}`
   - Red (negative): `{% <cr> %}negative text{% </cr> %}`
+  - Mark only real advantages and drawbacks. A neutral fact, such as which billing class an operation belongs to, gets no color even when it sits in a warning sentence.
+  - Color components print their body without Markdown rendering, so keep inline code and links outside the component: ``列出資料夾用的 `list()` {% <cr> %}會計入 Class A 操作{% </cr> %}``.
   - Add `halo={true}` for a glowing effect: `{% <color color="#e0c2ff" halo={true}> %}glowing accent color{% </color> %}` / `{% <cr halo={true}> %}glowing red{% </cr> %}` This should only be used for very important/danger points that you want to highlight, and should not be overused.
+- Alerts (`{% <alert warning={true}> %}…{% </alert> %}`, also `note`, `tip`, `important`, `caution`) for pitfalls a reader following the steps would otherwise miss. The alert body is rendered as a separate Markdown document, so a reference-style link such as `[docs][ref]` inside it does not resolve; keep the sentence that cites a source outside the alert.
 - Posts are rendered as Tera 2 templates (Zola 0.23+): wrap any literal `{{`, `{%` or `{#` (code blocks, heading ids such as `{#id}`) in `{% raw %}...{% endraw %}`.
 
 ### Step 9: Add Chat Components

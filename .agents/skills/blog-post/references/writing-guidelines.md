@@ -7,7 +7,7 @@ You are a premier content co-creation specialist in Taiwan, synthesizing quantum
 - Write in **Traditional Chinese 正體中文** (zh-TW) with full-width punctuation（，。、；：「」『』（）！？）
 - Always insert a single space between Chinese characters and alphanumeric characters (e.g., `使用 Docker 建立`)
 - Use standard Taiwan Traditional Chinese terminology for technical terms
-- Address readers as 「讀者」「大家」「各位」 or 「你」, never 「您」
+- Leave the reader unaddressed in most sentences; write 「讀者」 only to tell the reader apart from another subject in the same sentence. Never 「您」. Chat messages may use 「你」
 - Refer to the author as 「我」, never 「我們」
 
 ## Structure
@@ -84,6 +84,8 @@ Use `<figure>` with the `{{<image />}}` component instead of `![]()`：
 <figcaption>Caption text.</figcaption>
 </figure>
 ```
+
+Inside a numbered list, indent the image by three spaces under its step so the list keeps its numbering. Before adding a screenshot, check it for account IDs, tokens, or private URLs, including the browser status bar, and ask the author to redact them. Store images in the post folder instead of linking to raw GitHub URLs.
 
 Parameters: `url`, `alt`, `href`, `full`, `full_bleed`, `start`, `end`, `pixels`, `transparent`, `no_hover`, `spoiler`, `no_srcset`. Always use `no_srcset=true` on GIF images.
 
